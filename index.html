@@ -84,6 +84,7 @@ h2{font-family:"Noto Serif TC",serif;font-size:22px;margin:0 0 4px}
 .tl .body.hl{background:linear-gradient(135deg,#eaf3fc,#fff);border-color:#9cc0e6}
 .tl h4{margin:0;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tag{font-size:11px;font-weight:500;padding:1px 7px;border-radius:999px;color:#fff}
+.tag.res{background:var(--green)}
 .tl p{margin:4px 0 0;font-size:14px;color:#414b4f}
 .tl .tip{margin-top:6px;font-size:13px;color:var(--gold)}
 .tl .map{font-size:13px;margin-top:6px;display:inline-block}
@@ -131,7 +132,7 @@ footer{max-width:980px;margin:0 auto 40px;padding:0 16px;font-size:12px;color:va
       <button id="addTodoBtn" style="padding:8px 14px;background:var(--navy);color:#fff;border:0;border-radius:8px;cursor:pointer;font:inherit;font-weight:500">新增</button>
     </div>
     <ul class="check" id="todo"></ul>
-    <p class="note">勾選狀態只存在這個瀏覽器中。</p>
+    <p class="note">勾選狀態與新增項目只存在這個瀏覽器中。</p>
   </section>
 
 </main>
@@ -186,7 +187,7 @@ const DAYS = [
   {t:"13:00",c:"shop",n:"表參道 ～ 裏原宿",p:"表參道之丘、精品旗艦店、Cat Street 選物店一路逛下來，順路走到澀谷。",q:"キャットストリート 原宿"},
   {t:"15:30",c:"shop",n:"澀谷 PARCO",p:"6F 任天堂 TOKYO、寶可夢中心 SHIBUYA、JUMP SHOP 集中在同一層。",q:"渋谷PARCO"},
   {t:"16:30",c:"sight",n:"SHIBUYA SKY 夕陽",hl:true,p:"本日唯一靜態景點：冬至前後日落約 16:30，訂 16:00 前後的時段可看夕陽與夜景。",tip:"⚠ 需事先網路預約，夕陽時段最搶手。",q:"SHIBUYA SKY"},
-  {t:"17:45",c:"food",hl:true,n:"晚餐：Peter Luger 牛排館",p:"澀谷區惠比壽的頂級牛排館，17:45 訂位已確認。預留 ¥10,000+ / 人。",q:"Peter Luger 牛排館 東京"},
+  {t:"17:45",c:"food",hl:true,res:true,n:"晚餐：Peter Luger 牛排館",p:"澀谷區惠比壽的頂級牛排館，預留 ¥10,000+ / 人。",q:"Peter Luger 牛排館 東京"},
   {t:"19:30",c:"shop",n:"MEGA 唐吉訶德 澀谷本店",p:"藥妝、零食伴手禮一次掃，24 小時營業，記得帶護照退稅。",q:"MEGAドン・キホーテ 渋谷本店"},
  ]},
  {d:"12/23",w:"三",title:"築地・銀座 ＋ 六本木聖誕點燈",area:"築地 / 銀座 / 六本木",star:true,sleep:"Dormy Inn Tokyo Hatchobori",stops:[
@@ -203,7 +204,7 @@ const DAYS = [
  {d:"12/24",w:"四",title:"聖誕夜：淺草・上野・秋葉原",area:"淺草 / 上野 / 秋葉原 / 有樂町",sleep:"Dormy Inn Tokyo Hatchobori",stops:[
   {t:"09:00",c:"move",n:"都營淺草線 八丁堀 → 淺草",p:"直達約 10 分，不用轉車。"},
   {t:"09:30",c:"food",n:"淺草 仲見世通 吃吃逛逛",p:"人形燒、炸饅頭、菠蘿麵包、抹茶甜點；雷門與淺草寺順路拍照即可。",q:"仲見世通り"},
-  {t:"13:00",c:"food",n:"午餐：牛たんの檸檬 淺草店",p:"厚切炭烤牛舌，淺草 2-9-13 2F。限時 60 分鐘，遲到超過 15 分鐘可能取消。",tip:"⚠ 已訂位 13:00；當天無故取消每人收 ¥3,500。",q:"牛たんの檸檬 浅草店"},
+  {t:"13:00",c:"food",hl:true,res:true,n:"午餐：牛たんの檸檬 淺草店",p:"厚切炭烤牛舌，淺草 2-9-13 2F。限時 60 分鐘，遲到超過 15 分鐘可能取消。",tip:"⚠ 當天無故取消每人收 ¥3,500。",q:"牛たんの檸檬 浅草店"},
   {t:"14:15",c:"shop",n:"上野 阿美橫町",p:"乾貨、零食、藥妝、運動用品，比價好地方；水果串、海鮮小吃邊走邊吃。",q:"アメ横商店街"},
   {t:"16:00",c:"shop",n:"秋葉原",p:"Yodobashi Akiba 家電、動漫周邊、扭蛋與卡牌店；JR 上野→秋葉原 2 站。",q:"ヨドバシAkiba"},
   {t:"17:30",c:"sight",n:"丸之內 聖誕燈飾散步",p:"東京站丸之內一帶冬季多有香檳金燈飾，順路散步到有樂町（展期出發前請再確認）。",q:"丸の内仲通り"},
@@ -282,7 +283,7 @@ function renderDays(){
         <div class="t">${s.t}</div>
         <div class="dot"></div>
         <div class="body ${s.hl?'hl':''}" style="color:var(--ink)">
-          <h4>${s.n}<span class="tag" style="background:${CAT[s.c].color}">${CAT[s.c].label}</span></h4>
+          <h4>${s.n}<span class="tag" style="background:${CAT[s.c].color}">${CAT[s.c].label}</span>${s.res?`<span class="tag res">✅ 已訂位 ${s.t}</span>`:""}</h4>
           ${s.p?`<p>${s.p}</p>`:""}
           ${s.tip?`<div class="tip">${s.tip}</div>`:""}
           ${s.q?`<a class="map" href="${gm(s.q)}" target="_blank" rel="noopener">地圖 ↗</a>`:""}
@@ -293,11 +294,17 @@ function renderDays(){
   }, 100);
 }
 
+try{
+  const saved = JSON.parse(localStorage.getItem("tk-todo-custom")||"[]");
+  if(Array.isArray(saved)) TODO.push(...saved);
+}catch(e){}
+const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
 function renderTodo(){
   let done = {};
   try{ done = JSON.parse(localStorage.getItem("tk-todo")||"{}"); }catch(e){}
   document.getElementById("todo").innerHTML = TODO.map((t,i)=>
-    `<li><input type="checkbox" id="td${i}" data-i="${i}" ${done[i]?'checked':''}><label for="td${i}">${t}</label></li>`).join("");
+    `<li><input type="checkbox" id="td${i}" data-i="${i}" ${done[i]?'checked':''}><label for="td${i}">${esc(t)}</label></li>`).join("");
 }
 
 function addTodo(){
@@ -305,6 +312,11 @@ function addTodo(){
   const text = input.value.trim();
   if(!text) return;
   TODO.push(text);
+  try{
+    const saved = JSON.parse(localStorage.getItem("tk-todo-custom")||"[]");
+    saved.push(text);
+    localStorage.setItem("tk-todo-custom",JSON.stringify(saved));
+  }catch(e){}
   input.value = "";
   renderTodo();
 }
