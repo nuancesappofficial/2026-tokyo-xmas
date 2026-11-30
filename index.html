@@ -126,6 +126,10 @@ footer{max-width:980px;margin:0 auto 40px;padding:0 16px;font-size:12px;color:va
 
   <section class="panel">
     <h2>出發前待辦</h2>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input type="text" id="newTodoInput" placeholder="新增待辦項目…" style="flex:1;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px">
+      <button id="addTodoBtn" style="padding:8px 14px;background:var(--navy);color:#fff;border:0;border-radius:8px;cursor:pointer;font:inherit;font-weight:500">新增</button>
+    </div>
     <ul class="check" id="todo"></ul>
     <p class="note">勾選狀態只存在這個瀏覽器中。</p>
   </section>
@@ -199,9 +203,9 @@ const DAYS = [
  {d:"12/24",w:"四",title:"聖誕夜：淺草・上野・秋葉原",area:"淺草 / 上野 / 秋葉原 / 有樂町",sleep:"Dormy Inn Tokyo Hatchobori",stops:[
   {t:"09:00",c:"move",n:"都營淺草線 八丁堀 → 淺草",p:"直達約 10 分，不用轉車。"},
   {t:"09:30",c:"food",n:"淺草 仲見世通 吃吃逛逛",p:"人形燒、炸饅頭、菠蘿麵包、抹茶甜點；雷門與淺草寺順路拍照即可。",q:"仲見世通り"},
-  {t:"11:30",c:"food",n:"午餐：淺草 天丼 或 壽喜燒",p:"淺草是老字號天丼、壽喜燒的大本營，聖誕前夕中午也要排隊，可先查候位。",q:"浅草 天丼"},
-  {t:"13:00",c:"shop",n:"上野 阿美橫町",p:"乾貨、零食、藥妝、運動用品，比價好地方；水果串、海鮮小吃邊走邊吃。",q:"アメ横商店街"},
-  {t:"15:00",c:"shop",n:"秋葉原",p:"Yodobashi Akiba 家電、動漫周邊、扭蛋與卡牌店；JR 上野→秋葉原 2 站。",q:"ヨドバシAkiba"},
+  {t:"13:00",c:"food",n:"午餐：牛たんの檸檬 淺草店",p:"厚切炭烤牛舌，淺草 2-9-13 2F。限時 60 分鐘，遲到超過 15 分鐘可能取消。",tip:"⚠ 已訂位 13:00；當天無故取消每人收 ¥3,500。",q:"牛たんの檸檬 浅草店"},
+  {t:"14:15",c:"shop",n:"上野 阿美橫町",p:"乾貨、零食、藥妝、運動用品，比價好地方；水果串、海鮮小吃邊走邊吃。",q:"アメ横商店街"},
+  {t:"16:00",c:"shop",n:"秋葉原",p:"Yodobashi Akiba 家電、動漫周邊、扭蛋與卡牌店；JR 上野→秋葉原 2 站。",q:"ヨドバシAkiba"},
   {t:"17:30",c:"sight",n:"丸之內 聖誕燈飾散步",p:"東京站丸之內一帶冬季多有香檳金燈飾，順路散步到有樂町（展期出發前請再確認）。",q:"丸の内仲通り"},
   {t:"19:00",c:"food",hl:true,n:"聖誕夜晚餐：有樂町 高架橋下居酒屋",p:"串燒、啤酒的庶民氣氛；想吃浪漫一點可改訂銀座餐廳（聖誕夜一定要先訂位）。",q:"有楽町 ガード下"},
   {t:"21:00",c:"stay",n:"最後一晚泡湯、整理行李",p:"免稅品依規定封袋，液體放託運。"},
@@ -296,6 +300,15 @@ function renderTodo(){
     `<li><input type="checkbox" id="td${i}" data-i="${i}" ${done[i]?'checked':''}><label for="td${i}">${t}</label></li>`).join("");
 }
 
+function addTodo(){
+  const input = document.getElementById("newTodoInput");
+  const text = input.value.trim();
+  if(!text) return;
+  TODO.push(text);
+  input.value = "";
+  renderTodo();
+}
+
 document.getElementById("days").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b) return; day=+b.dataset.i; renderDays();
 });
@@ -305,6 +318,10 @@ document.getElementById("dayView").addEventListener("click",e=>{
 document.getElementById("todo").addEventListener("change",e=>{
   let done={}; try{done=JSON.parse(localStorage.getItem("tk-todo")||"{}")}catch(_){}
   done[e.target.dataset.i]=e.target.checked; try{localStorage.setItem("tk-todo",JSON.stringify(done))}catch(_){}
+});
+document.getElementById("addTodoBtn").addEventListener("click",addTodo);
+document.getElementById("newTodoInput").addEventListener("keypress",e=>{
+  if(e.key==="Enter") addTodo();
 });
 
 (function snow(){
